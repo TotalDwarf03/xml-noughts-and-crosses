@@ -10,7 +10,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/heading_text"
-        android:textSize="30sp"
+        android:textSize="32sp"
         android:textStyle="bold"
         android:layout_gravity="center_horizontal"
         android:paddingBottom="16dp" />
@@ -21,7 +21,8 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:showDividers="middle"
-        android:divider="@drawable/grid_divider">
+        android:divider="@drawable/grid_divider"
+        android:layout_margin="8dp">
 
         <TableRow
             android:id="@+id/grid_row_1"
@@ -31,7 +32,7 @@
             <Button
                 android:id="@+id/cell0"
                 style="@style/GridCellButton"
-                android:text="@string/blank"/>
+                android:text="@string/blank" />
 
             <Button
                 android:id="@+id/cell1"
@@ -86,4 +87,28 @@
                 android:text="@string/blank" />
         </TableRow>
     </TableLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/turnDisplay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/turn_display"
+            android:textSize="24sp"
+            android:padding="4dp"/>
+
+        <TextView
+            android:id="@+id/turnValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/x"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:padding="4dp" />
+    </LinearLayout>
 </LinearLayout>
