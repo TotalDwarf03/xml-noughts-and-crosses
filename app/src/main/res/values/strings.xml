@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">noughts-and-crosses</string>
+    <string name="heading_text">Noughts and Crosses</string>
+    <string name="x">X</string>
+    <string name="o">O</string>
+    <string name="blank"> </string>
 </resources>
