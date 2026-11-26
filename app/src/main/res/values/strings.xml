@@ -5,4 +5,7 @@
     <string name="o">O</string>
     <string name="blank"> </string>
     <string name="turn_display">Turn:</string>
+    <string name="homepageTitle">Noughts and Crosses</string>
+    <string name="startGameText">Start Game</string>
+    <string name="homeScreenButtonText">Return to Home Screen</string>
 </resources>

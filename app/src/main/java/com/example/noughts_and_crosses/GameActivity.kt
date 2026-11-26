@@ -10,16 +10,26 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
-class MainActivity : AppCompatActivity() {
+class GameActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.linearLayout)) { v, insets ->
+        setContentView(R.layout.activity_game)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.gameLayout)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+    }
+
+    /**
+     * Quits the game activity to return to home screen.
+     *
+     * @param view The button that is clicked.
+     */
+    @Suppress("unused") // Called via android:onClick in game layouts
+    fun returnToHomeScreen(view: View) {
+        finish()
     }
 
     // Array of winning cell combinations
@@ -56,13 +66,17 @@ class MainActivity : AppCompatActivity() {
      * @param function _(Optional)_ A function to execute when dismissing the dialogue.
      */
     fun showGameDialogue(text: String, function: (() -> Unit)? = null) {
-        AlertDialog.Builder(this)
+        val dialog = AlertDialog.Builder(this)
             .setTitle(text)
-            .setPositiveButton("OK") { dialog, _ ->
+            .setPositiveButton("OK") { dialogInterface, _ ->
                 function?.invoke()
-                dialog.dismiss()
+                dialogInterface.dismiss()
             }
-            .show()
+            .create()
+
+        dialog.setCancelable(false)
+        dialog.setCanceledOnTouchOutside(false)
+        dialog.show()
     }
 
     /**
