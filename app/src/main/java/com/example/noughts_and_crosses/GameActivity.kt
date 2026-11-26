@@ -158,7 +158,7 @@ class GameActivity : AppCompatActivity() {
     /**
      * Checks for a draw on the board (all cells filled).
      *
-     * @return true if draw, otherwise false.
+     * @return true if drawn, otherwise false.
      */
     fun checkDraw(): Boolean {
         for (i in 0..8) {
@@ -177,7 +177,7 @@ class GameActivity : AppCompatActivity() {
      *
      */
     fun resetBoard() {
-        for (i in 0..indexToCell.size - 1) {
+        for (i in indexToCell.indices) {
             val cell = findViewById<Button>(indexToCell[i])
             cell.setText(R.string.blank)
         }
